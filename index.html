@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman - Word Challenge</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header>
+            <h1>HANGMAN</h1>
+            <p>Challenge Your Mind. Guess the Word!</p>
+        </header>
+
+        <!-- Home Screen -->
+        <section id="home-screen">
+            <div class="welcome-icon">🎮</div>
+            <h2>Welcome to Hangman!</h2>
+            <p>Select your difficulty and start playing.</p>
+
+             <button class="primary-btn" onclick="startGame()">
+                PLAY GAME
+            </button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" hidden>
+
+            <div class="stats">
+                <div>Attempts: <span id="attempts">6</span></div>
+                <div>Score: <span id="score">0</span></div>
+            </div>
+
+            <div class="game-area">
+
+                <div class="hangman">
+                    <svg height="220" width="180">
+                        <line x1="20" y1="200" x2="150" y2="200"/>
+                        <line x1="55" y1="200" x2="55" y2="20"/>
+                        <line x1="55" y1="20" x2="125" y2="20"/>
+                        <line x1="125" y1="20" x2="125" y2="45"/>
+                        <circle id="head" cx="125" cy="65" r="20"/>
+                        <line id="body" x1="125" y1="85" x2="125" y2="135"/>
+                        <line id="left-arm" x1="125" y1="100" x2="95" y2="120"/>
+                        <line id="right-arm" x1="125" y1="100" x2="155" y2="120"/>
+                        <line id="left-leg" x1="125" y1="135" x2="100" y2="170"/>
+                        <line id="right-leg" x1="125" y1="135" x2="150" y2="170"/>
+                    </svg>
+                </div>
+
+                <div class="game-info">
+                    <h3 id="current-level">Current Level: EASY</h3>
+                    <h2 id="word">_ _ _ _ _</h2>
+                    <p id="message">Guess a letter!</p>
+                    <div id="keyboard"></div>
+                </div>
+
+            </div>
+
+            <button class="secondary-btn" onclick="goHome()">
+                BACK TO HOME
+            </button>
+
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" hidden>
+            <div class="welcome-icon" id="result-icon">🏆</div>
+            <h2 id="result-title">Congratulations!</h2>
+            <p id="result-message"></p>
+            <p>Your Score: <strong id="final-score">0</strong></p>
+
+            <button id="next-level-btn"
+                    class="primary-btn"
+                    onclick="nextLevel()"
+                    hidden>
+                NEXT LEVEL
+            </button>
+
+            <button id="play-again-btn"
+                    onclick="startGame(currentDifficulty)">
+                PLAY AGAIN
+            </button>
+
+            <button class="secondary-btn" onclick="goHome()">
+                HOME
+            </button>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
